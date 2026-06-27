@@ -19,11 +19,14 @@ app.use(errorHandler)
 
 
 const PORT = process.env.PORT || 3000
-
+console.time("startup")
 const start = async()=>{
     try{
-        await connectDB(process.env.MONGO_URI).then(()=>console.log("Connected To MongoDB"))
-        app.listen(PORT,()=>console.log(`server running at port ${PORT}`))
+        await connectDB(process.env.MONGO_URI).then(()=>console.timeLog("startup","Connected To MongoDB"))
+        app.listen(PORT,()=>{
+            console.log(`server running at port ${PORT}`)
+            console.timeEnd("startup")
+    })
     }catch(err){
         console.log(err)
     }
